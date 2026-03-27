@@ -20,4 +20,11 @@ pkgs.mkShell rec {
     wayland
   ];
   LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath buildInputs;
+
+  shellHook = ''
+    if [ `command -v code` ]; then
+      mkdir -p .vscode
+      echo '{"[markdown]":{"editor.wordWrap":"wordWrapColumn","editor.wordWrapColumn":80}}' > .vscode/settings.json
+    fi
+  '';
 }
