@@ -1,6 +1,6 @@
 { pkgs ? import <nixpkgs> { } }:
 
-pkgs.mkShell {
+pkgs.mkShell rec {
   nativeBuildInputs = with pkgs; [
     pkg-config
   ];
@@ -19,5 +19,5 @@ pkgs.mkShell {
     libxkbcommon
     wayland
   ];
-  LD_LIBRARY_PATH = lib.makeLibraryPath buildInputs;
+  LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath buildInputs;
 }
